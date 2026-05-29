@@ -1,0 +1,29 @@
+<launch>
+  <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen" >
+    <param name="video_device" value="/dev/video2" />
+    <param name="image_width" value="640" />
+    <param name="image_height" value="480" />
+    <param name="pixel_format" value="yuyv" />
+    <param name="color_format" value="yuv422p" />
+    <param name="camera_frame_id" value="usb_cam" />
+    <param name="io_method" value="mmap"/>
+  </node>
+
+  <include file="$(find opencv_apps)/launch/face_detection.launch">
+    <arg name="image" value="/usb_cam/image_raw" />
+    <arg name="debug_view" value="true" />
+  </include>
+  
+  <node name="gesture_tracker" pkg="survey_bot" type="gesture_node.py" output="screen" />
+  <node
+    pkg="survey_bot"
+    type="ai_response_node.py"
+    name="ai_response_node"
+    output="screen"/>
+  <node name="soundplay_node" pkg="sound_play" type="soundplay_node.py" output="screen"/>
+
+  <node name="survey_controller" pkg="survey_bot" type="survey_controller.py" output="screen" />
+  
+  <node name="speech_recognition_node" pkg="survey_bot" type="speech_node.py" output="screen" />
+
+</launch>

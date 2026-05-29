@@ -1,0 +1,7 @@
+string customer_question
+string customer_input
+---
+string ai_response
+string category
+string sentiment
+string urgency
